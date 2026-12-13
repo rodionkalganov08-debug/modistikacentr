@@ -1,0 +1,1630 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>Модистка Centr — ателье пошива и ремонта одежды в Астрахани</title>
+  <meta name="description" content="Индивидуальный пошив, подгонка по фигуре и деликатный ремонт одежды в центре Астрахани. Рейтинг 5.0 на 2ГИС. Запись по телефону +7 (960) 863-69-00." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@700;900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       TOKENS
+       ============================================================ */
+    :root {
+      --bg: #050507;
+      --surface: #111114;
+      --surface-2: #0e0e12;
+      --line: rgba(255, 255, 255, 0.08);
+      --line-strong: rgba(255, 255, 255, 0.2);
+      --text: #ffffff;
+      --muted: #8e8e93;
+      --faint: #55555a;
+      --accent: #2b59ff;
+      --accent-soft: #a5c0ff;
+      --danger: #ff6b6b;
+      --success: #6bffb0;
+      --radius-card: 18px;
+      --radius-modal: 24px;
+      --radius-pill: 999px;
+      --font-ui: 'Manrope', system-ui, -apple-system, sans-serif;
+      --font-display: 'Unbounded', 'Rubik', sans-serif;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* ============================================================
+       RESET
+       ============================================================ */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; background: var(--bg); }
+    body {
+      width: 100%; overflow-x: hidden;
+      font-family: var(--font-ui); font-size: 14px; line-height: 1.5;
+      color: var(--text); background: var(--bg);
+      -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+    }
+    ::selection { background: var(--accent); color: #fff; }
+    button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+    input, textarea { font: inherit; }
+    img { display: block; max-width: 100%; }
+
+    /* ============================================================
+       UTILITIES
+       ============================================================ */
+    .display { font-family: var(--font-display); font-weight: 900; letter-spacing: -0.04em; line-height: 0.95; }
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 clamp(14px, 4vw, 48px); }
+
+    /* ============================================================
+       HEADER
+       ============================================================ */
+    .header {
+      position: fixed; inset: 0 0 auto 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px clamp(14px, 4vw, 48px);
+      transition: background 0.3s ease;
+    }
+    .header.is-scrolled {
+      background: rgba(5, 5, 7, 0.85);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); }
+    .logo__mark { width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; }
+    .logo__mark svg { width: 100%; height: 100%; }
+    .logo__text { font-family: var(--font-display); font-weight: 900; font-size: 13px; letter-spacing: -0.03em; text-transform: lowercase; white-space: nowrap; }
+    .nav { display: flex; align-items: center; gap: clamp(10px, 2.2vw, 26px); }
+    .nav a { color: var(--muted); font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap; transition: color 0.25s ease; }
+    .nav a:hover { color: var(--text); }
+    .burger { display: none; flex-direction: column; gap: 5px; padding: 8px; z-index: 110; }
+    .burger span { display: block; width: 24px; height: 2px; background: var(--text); border-radius: 2px; transition: transform 0.3s ease, opacity 0.3s ease; }
+
+    /* ============================================================
+       BUTTONS
+       ============================================================ */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 20px; border-radius: var(--radius-pill);
+      font-size: 13px; font-weight: 700; white-space: nowrap;
+      transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn--primary { background: var(--text); color: var(--bg); }
+    .btn--primary:hover { transform: scale(1.04); box-shadow: 0 0 24px rgba(255, 255, 255, 0.25); }
+    .btn--ghost { background: rgba(255, 255, 255, 0.04); color: var(--text); border: 1px solid var(--line-strong); }
+    .btn--ghost:hover { background: rgba(255, 255, 255, 0.1); transform: scale(1.04); }
+    .btn--accent { background: var(--accent); color: #fff; }
+    .btn--accent:hover { transform: scale(1.04); box-shadow: 0 0 24px rgba(43, 89, 255, 0.35); }
+    .btn--sm { padding: 8px 14px; font-size: 12px; }
+
+    /* ============================================================
+       HERO
+       ============================================================ */
+    .hero { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; height: 100vh; min-height: 560px; overflow: hidden; }
+    #bg-canvas { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+    .hero__content { position: relative; z-index: 2; text-align: center; padding: 0 clamp(16px, 4vw, 48px); pointer-events: none; }
+    .hero__title { font-size: clamp(34px, 9.5vw, 104px); margin-bottom: clamp(18px, 3vw, 30px); text-transform: lowercase; }
+    .hero__subtitle { max-width: 620px; margin: 0 auto; color: var(--muted); font-size: clamp(12px, 1.6vw, 16px); font-weight: 500; line-height: 1.65; }
+    .hero__subtitle span { display: block; }
+
+    /* ============================================================
+       SCROLL BUTTON
+       ============================================================ */
+    .scroll-btn {
+      display: flex; align-items: center; justify-content: center;
+      width: clamp(54px, 7vw, 70px); height: clamp(54px, 7vw, 70px);
+      margin: clamp(36px, 6vw, 60px) auto 0;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .scroll-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.6);
+      box-shadow: 0 0 28px rgba(255, 255, 255, 0.22), 0 0 60px rgba(43, 89, 255, 0.12);
+    }
+    .scroll-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .scroll-btn__inner { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; animation: scrollBtnFloat 3s ease-in-out infinite; }
+    .scroll-btn svg { width: 22px; height: 22px; stroke: var(--text); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: margin 0.3s ease; }
+    .scroll-btn:hover svg { margin-top: 2px; }
+    @keyframes scrollBtnFloat { 0%, 100% { margin-top: 0; } 50% { margin-top: 6px; } }
+
+    /* ============================================================
+       SECTIONS
+       ============================================================ */
+    .section { position: relative; z-index: 2; }
+    .section__title { font-size: clamp(32px, 8vw, 92px); text-align: center; text-transform: lowercase; margin-bottom: clamp(32px, 6vw, 64px); }
+
+    /* ============================================================
+       DIRECTIONS
+       ============================================================ */
+    .directions { padding: clamp(60px, 10vw, 140px) 0; background: var(--bg); }
+    .directions__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(14px, 2vw, 24px); }
+    .coll-card {
+      display: flex; flex-direction: column;
+      padding: clamp(20px, 3vw, 36px);
+      border: 1px solid var(--line); border-radius: 20px; background: var(--surface);
+      overflow: hidden; transition: border-color 0.3s ease, transform 0.3s ease;
+    }
+    .coll-card:hover { border-color: rgba(255, 255, 255, 0.22); transform: translateY(-4px); }
+    .coll-card__fan { position: relative; height: clamp(120px, 16vw, 180px); margin-bottom: clamp(18px, 2.5vw, 28px); display: flex; align-items: center; justify-content: center; perspective: 800px; }
+    .fan-card { position: absolute; width: clamp(60px, 8vw, 88px); height: clamp(80px, 11vw, 118px); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 10px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5); transform-origin: center bottom; transition: transform 0.45s var(--ease-out), box-shadow 0.45s ease; }
+    .fan-card:nth-child(1) { transform: translateX(-38%) rotate(-12deg) translateZ(-20px); background: linear-gradient(145deg, #1e1e2a, #0c0c11); }
+    .fan-card:nth-child(2) { transform: translateX(0) rotate(0) translateZ(0); background: linear-gradient(145deg, #22222e, #0e0e14); z-index: 2; }
+    .fan-card:nth-child(3) { transform: translateX(38%) rotate(12deg) translateZ(-20px); background: linear-gradient(145deg, #1e1e2a, #0c0c11); }
+    .coll-card:hover .fan-card:nth-child(1) { transform: translateX(-58%) rotate(-18deg) translateZ(-10px) translateY(-8px); }
+    .coll-card:hover .fan-card:nth-child(2) { transform: translateY(-14px) rotate(0) translateZ(10px) scale(1.05); z-index: 3; }
+    .coll-card:hover .fan-card:nth-child(3) { transform: translateX(58%) rotate(18deg) translateZ(-10px) translateY(-8px); }
+    .coll-card__meta { margin-bottom: 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .coll-card__name { margin-bottom: 10px; font-family: var(--font-display); font-size: clamp(19px, 2.6vw, 28px); font-weight: 900; letter-spacing: -0.03em; line-height: 1.05; }
+    .coll-card__desc { margin-top: auto; font-size: clamp(12px, 1.4vw, 14px); font-weight: 500; line-height: 1.55; color: var(--muted); }
+
+    /* ============================================================
+       CATALOG
+       ============================================================ */
+    .catalog { padding: clamp(60px, 10vw, 140px) 0; background: var(--bg); border-top: 1px solid rgba(255, 255, 255, 0.06); }
+    .catalog__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: clamp(24px, 3vw, 36px); flex-wrap: wrap; }
+    .catalog__title { font-size: clamp(36px, 9vw, 100px); line-height: 0.9; text-transform: lowercase; }
+    .catalog__hint { max-width: 420px; margin-left: auto; font-size: clamp(12px, 1.4vw, 14px); font-weight: 500; line-height: 1.55; color: var(--muted); }
+
+    .controls { display: flex; align-items: center; gap: 10px; margin-bottom: clamp(20px, 3vw, 32px); padding-bottom: 4px; overflow-x: auto; scrollbar-width: none; }
+    .controls::-webkit-scrollbar { display: none; }
+    .chip { flex: 0 0 auto; padding: 9px 16px; border: 1px solid rgba(255, 255, 255, 0.18); border-radius: var(--radius-pill); background: rgba(255, 255, 255, 0.03); font-size: 12.5px; font-weight: 700; color: var(--muted); white-space: nowrap; transition: all 0.2s ease; -webkit-tap-highlight-color: transparent; }
+    .chip:hover { color: var(--text); border-color: rgba(255, 255, 255, 0.35); }
+    .chip.is-active { background: var(--text); color: var(--bg); border-color: var(--text); }
+    .controls__divider { flex: 0 0 1px; width: 1px; height: 22px; margin: 0 4px; background: rgba(255, 255, 255, 0.15); }
+
+    .catalog__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(12px, 1.8vw, 22px); }
+    .product-card { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card); overflow: hidden; transition: border-color 0.25s ease, transform 0.25s ease; }
+    .product-card:hover { border-color: rgba(255, 255, 255, 0.22); transform: translateY(-3px); }
+    .product-card__photo { position: relative; width: 100%; aspect-ratio: 3 / 4; overflow: hidden; background: #0b0b0f; }
+    .product-card__photo img { width: 100%; height: 100%; object-fit: cover; transition: opacity 0.35s ease, transform 0.5s ease; }
+    .product-card:hover .product-card__photo img { transform: scale(1.04); }
+    .badge { position: absolute; top: 10px; left: 10px; z-index: 3; padding: 5px 10px; border-radius: var(--radius-pill); font-size: 9.5px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; }
+    .badge--accent { background: var(--accent); color: #fff; }
+    .badge--free { background: #fff; color: var(--bg); }
+    .product-card__body { display: flex; flex-direction: column; flex: 1; padding: 12px 13px 14px; }
+    .product-card__name { margin-bottom: 4px; font-family: var(--font-display); font-size: clamp(12px, 1.4vw, 15px); font-weight: 900; letter-spacing: -0.02em; line-height: 1.2; text-transform: lowercase; }
+    .product-card__meta { margin-bottom: 8px; font-size: 10.5px; font-weight: 600; letter-spacing: 0.02em; color: var(--faint); }
+    .product-card__price { margin-bottom: 6px; font-family: var(--font-display); font-size: clamp(14px, 1.6vw, 17px); font-weight: 900; letter-spacing: -0.02em; }
+    .product-card__sizes { flex: 1; margin-bottom: 12px; font-size: 10.5px; font-weight: 600; line-height: 1.4; color: var(--muted); }
+    .product-card__cta { width: 100%; padding: 10px 8px; border: 1px solid var(--line-strong); border-radius: var(--radius-pill); background: rgba(255, 255, 255, 0.04); font-size: 11.5px; font-weight: 700; color: var(--text); transition: all 0.2s ease; -webkit-tap-highlight-color: transparent; }
+    .product-card__cta:hover { background: var(--text); color: var(--bg); border-color: var(--text); }
+    .catalog__empty { grid-column: 1 / -1; padding: 60px 20px; text-align: center; font-size: 14px; font-weight: 500; color: var(--muted); }
+
+    /* ============================================================
+       HOW IT WORKS
+       ============================================================ */
+    .how { padding: clamp(60px, 10vw, 140px) 0; background: var(--bg); border-top: 1px solid rgba(255, 255, 255, 0.06); }
+    .how__title { text-align: center; font-size: clamp(32px, 8vw, 92px); text-transform: lowercase; margin-bottom: clamp(36px, 6vw, 64px); }
+    .how__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(20px, 3vw, 40px); }
+    .step { display: flex; flex-direction: column; }
+    .step__num { margin-bottom: clamp(12px, 2vw, 22px); font-family: var(--font-display); font-size: clamp(44px, 7vw, 88px); font-weight: 900; letter-spacing: -0.04em; line-height: 0.9; color: rgba(255, 255, 255, 0.18); transition: color 0.3s ease; }
+    .step:hover .step__num { color: rgba(43, 89, 255, 0.6); }
+    .step__name { margin-bottom: 10px; font-family: var(--font-display); font-size: clamp(15px, 1.8vw, 22px); font-weight: 900; letter-spacing: -0.03em; line-height: 1.15; text-transform: lowercase; }
+    .step__text { flex: 1; margin-bottom: 14px; font-size: clamp(12px, 1.3vw, 14px); font-weight: 500; line-height: 1.6; color: var(--muted); }
+    .step__badge { align-self: flex-start; padding: 6px 14px; border: 1px solid rgba(255, 255, 255, 0.18); border-radius: var(--radius-pill); background: rgba(43, 89, 255, 0.08); font-size: 11px; font-weight: 700; letter-spacing: 0.04em; color: var(--accent-soft); white-space: nowrap; }
+
+    /* ============================================================
+       CALCULATOR (fabric)
+       ============================================================ */
+    .calc-block { padding: clamp(60px, 10vw, 140px) 0; background: var(--bg); border-top: 1px solid rgba(255, 255, 255, 0.06); }
+    .calc-block__title { text-align: center; font-size: clamp(32px, 8vw, 92px); text-transform: lowercase; margin-bottom: clamp(16px, 2vw, 24px); }
+    .calc-block__lead { text-align: center; max-width: 620px; margin: 0 auto clamp(32px, 5vw, 48px); font-size: clamp(12px, 1.4vw, 14px); font-weight: 500; line-height: 1.6; color: var(--muted); }
+    .calc-card { max-width: 640px; margin: 0 auto; padding: clamp(20px, 4vw, 32px); border: 1px solid var(--line); border-radius: 20px; background: var(--surface); }
+
+    /* ============================================================
+       CTA + FOOTER
+       ============================================================ */
+    .cta { padding: clamp(70px, 12vw, 150px) 0 clamp(40px, 6vw, 60px); text-align: center; background: var(--bg); border-top: 1px solid rgba(255, 255, 255, 0.06); }
+    .cta__title { margin-bottom: clamp(18px, 3vw, 30px); font-size: clamp(34px, 9vw, 104px); line-height: 0.92; text-transform: lowercase; }
+    .cta__subtitle { max-width: 620px; margin: 0 auto clamp(28px, 5vw, 44px); font-size: clamp(12px, 1.5vw, 15px); font-weight: 500; line-height: 1.65; color: var(--muted); }
+    .cta__actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin-bottom: clamp(44px, 8vw, 76px); }
+    .cta__actions .btn { padding: 14px 26px; font-size: clamp(13px, 1.4vw, 15px); }
+    .footer { padding: clamp(22px, 4vw, 40px) 0 clamp(28px, 5vw, 44px); border-top: 1px solid var(--line); }
+    .footer__text { max-width: 720px; margin: 0 auto; padding: 0 16px; text-align: center; font-size: clamp(10px, 1.2vw, 12px); font-weight: 500; letter-spacing: 0.02em; line-height: 1.6; color: var(--faint); }
+
+    /* ============================================================
+       MODAL SHELL
+       ============================================================ */
+    .modal-overlay { position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(5, 5, 7, 0.78); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0.3s ease; }
+    .modal-overlay.is-open { opacity: 1; visibility: visible; }
+    .modal { position: relative; width: 100%; max-width: 540px; max-height: 90vh; padding: clamp(22px, 4vw, 34px); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: var(--radius-modal); background: var(--surface-2); overflow-y: auto; transform: translateY(24px) scale(0.97); transition: transform 0.35s var(--ease-out); scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.15) transparent; }
+    .modal--wide { max-width: 760px; }
+    .modal::-webkit-scrollbar { width: 6px; }
+    .modal::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.15); border-radius: 3px; }
+    .modal-overlay.is-open .modal { transform: translateY(0) scale(1); }
+    .modal__close { position: absolute; top: 16px; right: 16px; z-index: 5; display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 50%; background: rgba(255, 255, 255, 0.04); font-size: 17px; line-height: 1; transition: all 0.25s ease; }
+    .modal__close:hover { background: rgba(255, 255, 255, 0.12); transform: rotate(90deg); }
+
+    /* ============================================================
+       PRODUCT MODAL
+       ============================================================ */
+    .pm__tag { margin-bottom: 10px; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-soft); }
+    .pm__title { padding-right: 28px; margin-bottom: 10px; font-family: var(--font-display); font-size: clamp(22px, 4vw, 32px); font-weight: 900; letter-spacing: -0.03em; line-height: 1.05; text-transform: lowercase; }
+    .pm__price { margin-bottom: 16px; font-family: var(--font-display); font-size: clamp(20px, 3vw, 26px); font-weight: 900; letter-spacing: -0.02em; }
+    .pm__desc { margin-bottom: 20px; font-size: clamp(13px, 1.5vw, 14px); font-weight: 500; line-height: 1.65; color: var(--muted); }
+    .pm__sizes-label { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+    .pm__size-link { color: var(--accent-soft); font-size: 12px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+    .pm__size-link:hover { color: var(--text); }
+    .pm__sizes { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .size-btn { min-width: 46px; padding: 10px 13px; border: 1px solid var(--line-strong); border-radius: var(--radius-pill); font-size: 12.5px; font-weight: 700; color: var(--text); transition: all 0.25s ease; -webkit-tap-highlight-color: transparent; }
+    .size-btn:hover { background: rgba(255, 255, 255, 0.08); }
+    .size-btn.is-selected { background: var(--text); color: var(--bg); border-color: var(--text); }
+    .pm__add { width: 100%; padding: 15px; font-size: 14px; margin-top: 2px; }
+    .pm__add:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+    .pm__restock { padding: 8px 0; text-align: center; font-size: 13px; font-weight: 500; line-height: 1.6; color: var(--muted); }
+
+    /* gallery */
+    .gallery { position: relative; width: 100%; aspect-ratio: 3 / 4; margin-bottom: 12px; border: 1px solid var(--line); border-radius: 16px; background: #0b0b0f; overflow: hidden; touch-action: pan-y; }
+    .gallery__slider { display: flex; width: 100%; height: 100%; transition: transform 0.35s var(--ease-out); will-change: transform; }
+    .gallery__slide { flex: 0 0 100%; width: 100%; height: 100%; }
+    .gallery__slide img { width: 100%; height: 100%; object-fit: cover; user-select: none; -webkit-user-drag: none; pointer-events: none; }
+    .gallery__nav { position: absolute; top: 50%; transform: translateY(-50%); z-index: 3; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 50%; background: rgba(5, 5, 7, 0.55); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); font-size: 22px; font-weight: 700; line-height: 1; padding-bottom: 2px; transition: background 0.2s ease, border-color 0.2s ease; -webkit-tap-highlight-color: transparent; }
+    .gallery__nav:hover { background: rgba(255, 255, 255, 0.18); border-color: rgba(255, 255, 255, 0.5); }
+    .gallery__nav--prev { left: 10px; }
+    .gallery__nav--next { right: 10px; }
+    .gallery__nav[hidden] { display: none; }
+    .gallery__counter { position: absolute; right: 10px; bottom: 10px; z-index: 3; padding: 4px 10px; border: 1px solid rgba(255, 255, 255, 0.2); border-radius: var(--radius-pill); background: rgba(5, 5, 7, 0.6); font-size: 11px; font-weight: 700; letter-spacing: 0.02em; }
+    .gallery__counter[hidden] { display: none; }
+    .gallery__dots { display: flex; justify-content: center; gap: 6px; min-height: 10px; margin-bottom: 10px; }
+    .gallery__dots[hidden] { display: none; }
+    .gallery__dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(255, 255, 255, 0.25); transition: background 0.2s ease, transform 0.2s ease; -webkit-tap-highlight-color: transparent; }
+    .gallery__dot:hover { background: rgba(255, 255, 255, 0.5); }
+    .gallery__dot.is-active { background: var(--text); transform: scale(1.25); }
+    .gallery__thumbs { display: flex; gap: 8px; margin-bottom: 18px; padding-bottom: 2px; overflow-x: auto; scrollbar-width: none; }
+    .gallery__thumbs::-webkit-scrollbar { display: none; }
+    .gallery__thumbs[hidden] { display: none; }
+    .gallery__thumb { flex: 0 0 auto; width: 56px; height: 72px; border: 2px solid transparent; border-radius: 10px; background: #0b0b0f; overflow: hidden; transition: border-color 0.2s ease, transform 0.2s ease; -webkit-tap-highlight-color: transparent; }
+    .gallery__thumb img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+    .gallery__thumb:hover { transform: translateY(-2px); }
+    .gallery__thumb.is-active { border-color: var(--text); }
+
+    /* ============================================================
+       CART MODAL
+       ============================================================ */
+    .cart__items { max-height: 38vh; margin-bottom: 20px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.15) transparent; }
+    .cart__items::-webkit-scrollbar { width: 6px; }
+    .cart__items::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.15); border-radius: 3px; }
+    .cart__empty { padding: 30px 0; text-align: center; font-size: 14px; font-weight: 500; color: var(--muted); }
+    .cart__item { display: flex; align-items: center; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--line); }
+    .cart__item-info { flex: 1; min-width: 0; }
+    .cart__item-name { margin-bottom: 3px; font-family: var(--font-display); font-size: 13px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.2; text-transform: lowercase; }
+    .cart__item-meta { font-size: 11.5px; font-weight: 500; color: var(--muted); }
+    .cart__item-qty { display: flex; align-items: center; gap: 7px; }
+    .qty-btn { display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; border: 1px solid var(--line-strong); border-radius: 50%; font-size: 14px; line-height: 1; transition: background 0.2s ease; -webkit-tap-highlight-color: transparent; }
+    .qty-btn:hover { background: rgba(255, 255, 255, 0.1); }
+    .cart__item-count { min-width: 18px; text-align: center; font-size: 13px; font-weight: 700; }
+    .cart__item-price { font-family: var(--font-display); font-size: 13px; font-weight: 900; letter-spacing: -0.02em; white-space: nowrap; }
+    .cart__item-remove { padding: 5px; font-size: 15px; line-height: 1; color: var(--muted); transition: color 0.2s ease; -webkit-tap-highlight-color: transparent; }
+    .cart__item-remove:hover { color: var(--danger); }
+    .cart__summary { padding-top: 14px; margin-bottom: 16px; border-top: 1px solid rgba(255, 255, 255, 0.1); }
+    .cart__line { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 13.5px; font-weight: 500; color: var(--muted); }
+    .cart__line--total { padding-top: 12px; margin-top: 10px; border-top: 1px solid rgba(255, 255, 255, 0.1); font-size: 17px; font-weight: 700; color: var(--text); }
+    .cart__line--total span:last-child { font-family: var(--font-display); font-weight: 900; letter-spacing: -0.02em; }
+    .cart__form { display: flex; flex-direction: column; gap: 9px; margin-bottom: 14px; }
+    .input { width: 100%; padding: 12px 15px; border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 12px; background: rgba(255, 255, 255, 0.05); font-size: 13.5px; font-weight: 500; color: var(--text); outline: none; transition: border-color 0.25s ease; }
+    .input::placeholder { color: var(--faint); }
+    .input:focus { border-color: rgba(43, 89, 255, 0.6); }
+    .cart__label { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-bottom: -4px; }
+    .cart__checkout { width: 100%; padding: 15px; font-size: 14px; }
+    .cart__checkout:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+    .cart__success { padding: 20px 0; text-align: center; }
+    .cart__success-icon { display: flex; align-items: center; justify-content: center; width: 60px; height: 60px; margin: 0 auto 18px; border: 1px solid rgba(107, 255, 176, 0.4); border-radius: 50%; background: rgba(107, 255, 176, 0.12); }
+    .cart__success-icon svg { width: 28px; height: 28px; stroke: var(--success); fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    .cart__success h3 { margin-bottom: 10px; font-family: var(--font-display); font-size: 20px; font-weight: 900; letter-spacing: -0.03em; text-transform: lowercase; }
+    .cart__success p { margin-bottom: 18px; font-size: 13.5px; font-weight: 500; line-height: 1.6; color: var(--muted); }
+
+    /* ============================================================
+       SIZE GUIDE / CALCULATOR INSIDE MODAL
+       ============================================================ */
+    .sg-note { margin-bottom: 20px; padding: 13px 16px; border: 1px solid rgba(43, 89, 255, 0.25); border-radius: 14px; background: rgba(43, 89, 255, 0.06); font-size: 12.5px; font-weight: 500; line-height: 1.6; color: #c1cdf0; }
+
+    .size-calc { margin-top: 8px; padding: 20px; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 16px; background: #111114; }
+    .size-calc__title { margin-bottom: 6px; font-family: var(--font-display); font-size: 18px; font-weight: 900; letter-spacing: -0.03em; text-transform: lowercase; }
+    .size-calc__subtitle { margin-bottom: 18px; font-size: 12.5px; font-weight: 500; line-height: 1.6; color: var(--muted); }
+    .size-calc__group { margin-bottom: 14px; }
+    .size-calc__label { display: block; margin-bottom: 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+    .size-calc__segmented { display: flex; padding: 3px; border: 1px solid rgba(255, 255, 255, 0.18); border-radius: var(--radius-pill); background: rgba(255, 255, 255, 0.03); }
+    .size-calc__segmented button { flex: 1; padding: 8px 10px; border-radius: var(--radius-pill); font-size: 11.5px; font-weight: 700; color: var(--muted); white-space: nowrap; transition: background 0.2s ease, color 0.2s ease; -webkit-tap-highlight-color: transparent; }
+    .size-calc__segmented button:hover { color: var(--text); }
+    .size-calc__segmented button.is-active { background: var(--accent); color: #fff; }
+    .size-calc__row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .size-calc__field { display: flex; flex-direction: column; }
+    .size-calc__field .size-calc__label { margin-bottom: 6px; }
+    .size-calc__field input { width: 100%; padding: 12px 14px; border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 12px; background: rgba(255, 255, 255, 0.05); font-size: 14px; font-weight: 600; color: var(--text); outline: none; transition: border-color 0.25s ease; -moz-appearance: textfield; }
+    .size-calc__field input::-webkit-outer-spin-button,
+    .size-calc__field input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    .size-calc__field input::placeholder { color: var(--faint); font-weight: 500; }
+    .size-calc__field input:focus { border-color: var(--accent); }
+    .size-calc__submit { width: 100%; padding: 13px; font-size: 13.5px; }
+    .size-calc__result { margin-top: 16px; padding: 18px; border: 1px solid rgba(43, 89, 255, 0.4); border-radius: 14px; background: rgba(43, 89, 255, 0.08); text-align: center; }
+    .size-calc__result-label { margin-bottom: 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .size-calc__result-value { margin-bottom: 12px; font-family: var(--font-display); font-size: clamp(24px, 5vw, 34px); font-weight: 900; letter-spacing: -0.03em; line-height: 1; color: #fff; }
+    .size-calc__result-note { font-size: 11.5px; font-weight: 500; line-height: 1.6; color: var(--muted); }
+    .size-calc__result-note a { color: var(--accent-soft); text-decoration: underline; text-underline-offset: 2px; }
+    .size-calc__result-hint { margin-top: 8px; font-size: 11px; font-weight: 600; color: var(--accent-soft); }
+    .size-calc__error { margin-top: 12px; padding: 10px 14px; border: 1px solid rgba(255, 107, 107, 0.35); border-radius: 12px; background: rgba(255, 107, 107, 0.08); font-size: 12px; font-weight: 600; color: var(--danger); text-align: center; }
+
+    /* ============================================================
+       TOAST
+       ============================================================ */
+    .toast { position: fixed; bottom: 26px; left: 50%; z-index: 300; max-width: calc(100vw - 32px); padding: 12px 24px; border-radius: var(--radius-pill); background: #fff; color: var(--bg); font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; opacity: 0; transform: translateX(-50%) translateY(80px); transition: transform 0.4s var(--ease-out), opacity 0.4s ease; }
+    .toast.is-visible { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* ============================================================
+       RESPONSIVE
+       ============================================================ */
+    @media (max-width: 1080px) { .catalog__grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 900px) {
+      .directions__grid { grid-template-columns: 1fr; gap: 14px; }
+      .coll-card__fan { height: 140px; }
+      .how__grid { grid-template-columns: repeat(2, 1fr); gap: 26px 20px; }
+    }
+    @media (max-width: 720px) {
+      .nav { display: none; }
+      .burger { display: flex; }
+      .header.is-menu-open .burger span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+      .header.is-menu-open .burger span:nth-child(2) { opacity: 0; }
+      .header.is-menu-open .burger span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+      .header.is-menu-open .nav { position: absolute; inset: 100% 0 auto 0; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: 22px clamp(14px, 4vw, 48px) 30px; background: rgba(5, 5, 7, 0.97); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+      .header.is-menu-open .nav a { font-size: 15px; }
+      .header.is-menu-open .nav .btn { width: 100%; }
+      .how__grid { grid-template-columns: 1fr; gap: 30px; }
+      .step__num { font-size: 62px; }
+      .cta__actions { flex-direction: column; width: 100%; }
+      .cta__actions .btn { width: 100%; max-width: 340px; }
+      .catalog__head { flex-direction: column; align-items: flex-start; gap: 10px; }
+      .catalog__hint { max-width: none; margin-left: 0; text-align: left; }
+      .catalog__grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .product-card__body { padding: 10px 10px 12px; }
+      .product-card__name { font-size: 11.5px; line-height: 1.15; }
+      .product-card__meta { font-size: 9.5px; margin-bottom: 6px; }
+      .product-card__price { font-size: 14px; }
+      .product-card__sizes { font-size: 9.5px; margin-bottom: 10px; }
+      .product-card__cta { font-size: 10.5px; padding: 9px 6px; }
+      .badge { font-size: 8.5px; padding: 4px 8px; top: 8px; left: 8px; }
+      .gallery__nav { width: 34px; height: 34px; font-size: 18px; }
+      .gallery__nav--prev { left: 8px; }
+      .gallery__nav--next { right: 8px; }
+      .gallery__thumb { width: 48px; height: 62px; }
+      .size-calc__segmented button { font-size: 10.5px; padding: 7px 6px; }
+      .size-calc__row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 380px) {
+      .hero__title { font-size: 30px; }
+      .product-card__name { font-size: 10.5px; }
+      .product-card__price { font-size: 13px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- ============================================================
+       HEADER
+       ============================================================ -->
+  <header class="header" id="header">
+    <a href="#" class="logo" aria-label="Модистка Centr">
+      <span class="logo__mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M6 20c0-7.732 6.268-14 14-14s14 6.268 14 14" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M6 20c0 7.732 6.268 14 14 14s14-6.268 14-14" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.35"/>
+          <path d="M16 12v16M16 20l8-8M16 20l8 8" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <span class="logo__text">модистка centr</span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="#directions">направления</a>
+      <a href="#catalog">услуги и цены</a>
+      <a href="#how">как мы работаем</a>
+      <a href="#calculator">калькулятор</a>
+      <button class="btn btn--primary" data-action="open-cart">Записаться</button>
+    </nav>
+    <button class="burger" id="burger" aria-label="Меню">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <!-- ============================================================
+       HERO
+       ============================================================ -->
+  <section class="hero" id="hero">
+    <canvas id="bg-canvas"></canvas>
+    <div class="hero__content">
+      <h1 class="hero__title display">модистка centr</h1>
+      <p class="hero__subtitle">
+        <span>Индивидуальный пошив одежды любой сложности, подгонка по фигуре</span>
+        <span>и деликатный ремонт в центре Астрахани.</span>
+      </p>
+    </div>
+    <button class="scroll-btn" id="scrollBtn" type="button" aria-label="Скролл к услугам">
+      <span class="scroll-btn__inner">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 5v14M5 12l7 7 7-7" />
+        </svg>
+      </span>
+    </button>
+  </section>
+
+  <!-- ============================================================
+       DIRECTIONS
+       ============================================================ -->
+  <section class="directions section" id="directions">
+    <div class="container">
+      <h2 class="section__title display">направления</h2>
+      <div class="directions__grid">
+        <article class="coll-card">
+          <div class="coll-card__fan">
+            <div class="fan-card"></div><div class="fan-card"></div><div class="fan-card"></div>
+          </div>
+          <div class="coll-card__meta">от 3 000 ₽</div>
+          <h3 class="coll-card__name">Индивидуальный пошив</h3>
+          <p class="coll-card__desc">Платья, блузы, юбки, брюки и демисезонные полупальто по вашим меркам и эскизам.</p>
+        </article>
+        <article class="coll-card">
+          <div class="coll-card__fan">
+            <div class="fan-card"></div><div class="fan-card"></div><div class="fan-card"></div>
+          </div>
+          <div class="coll-card__meta">от 20 000 ₽</div>
+          <h3 class="coll-card__name">Свадебные и вечерние образы</h3>
+          <p class="coll-card__desc">Создание эксклюзивных нарядов с идеальной корсетной посадкой и ручной отделкой.</p>
+        </article>
+        <article class="coll-card">
+          <div class="coll-card__fan">
+            <div class="fan-card"></div><div class="fan-card"></div><div class="fan-card"></div>
+          </div>
+          <div class="coll-card__meta">выезд на дом</div>
+          <h3 class="coll-card__name">Ремонт и реставрация</h3>
+          <p class="coll-card__desc">Подгонка изделий по фигуре, замена молний, работа с кожей, мехом и сложными тканями.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CATALOG
+       ============================================================ -->
+  <section class="catalog section" id="catalog">
+    <div class="container">
+      <div class="catalog__head">
+        <h2 class="catalog__title display">услуги и цены</h2>
+        <p class="catalog__hint">Полный прайс ателье. Все цены — ориентировочные, финальная стоимость зависит от ткани и сложности модели.</p>
+      </div>
+
+      <div class="controls" id="catControls">
+        <button class="chip is-active" data-category="all">Все услуги</button>
+        <button class="chip" data-category="tailoring">Пошив одежды</button>
+        <button class="chip" data-category="outerwear">Верхняя одежда</button>
+        <button class="chip" data-category="wedding">Свадебное</button>
+        <button class="chip" data-category="repair">Ремонт и подгонка</button>
+      </div>
+
+      <div class="catalog__grid" id="catalogGrid"></div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       HOW IT WORKS
+       ============================================================ -->
+  <section class="how section" id="how">
+    <div class="container">
+      <h2 class="how__title display">как мы работаем</h2>
+      <div class="how__grid">
+        <article class="step">
+          <div class="step__num">01</div>
+          <h3 class="step__name">Заявка и эскиз</h3>
+          <p class="step__text">Обсуждаем фасон, помогаем подобрать ткань и фурнитуру под ваш бюджет.</p>
+          <span class="step__badge">бесплатная консультация</span>
+        </article>
+        <article class="step">
+          <div class="step__num">02</div>
+          <h3 class="step__name">Снятие мерок</h3>
+          <p class="step__text">Снимаем точные мерки в ателье на Набережной Приволжского затона или с выездом на дом.</p>
+          <span class="step__badge">точная посадка</span>
+        </article>
+        <article class="step">
+          <div class="step__num">03</div>
+          <h3 class="step__name">Примерки и пошив</h3>
+          <p class="step__text">Проводим промежуточные примерки, доводя каждую линию и шов до идеала.</p>
+          <span class="step__badge">ручная работа</span>
+        </article>
+        <article class="step">
+          <div class="step__num">04</div>
+          <h3 class="step__name">Готовое изделие</h3>
+          <p class="step__text">Вы забираете вещь, которая сидит безупречно и подчёркивает достоинства фигуры.</p>
+          <span class="step__badge">рейтинг 5.0</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FABRIC CALCULATOR
+       ============================================================ -->
+  <section class="calc-block section" id="calculator">
+    <div class="container">
+      <h2 class="calc-block__title display">калькулятор пошива</h2>
+      <p class="calc-block__lead">Выберите изделие, свой рост и сложность — покажем ориентировочный расход ткани и предварительную стоимость пошива.</p>
+
+      <div class="calc-card">
+        <div class="size-calc" id="fabricCalculator">
+          <div class="size-calc__group">
+            <div class="size-calc__label">Изделие</div>
+            <div class="size-calc__segmented" data-fc="item">
+              <button type="button" class="is-active" data-value="dress">Платье</button>
+              <button type="button" data-value="trousers">Брюки</button>
+              <button type="button" data-value="skirt">Юбка</button>
+              <button type="button" data-value="coat">Полупальто</button>
+            </div>
+          </div>
+
+          <div class="size-calc__group">
+            <div class="size-calc__label">Рост</div>
+            <div class="size-calc__segmented" data-fc="height">
+              <button type="button" class="is-active" data-value="short">до 165 см</button>
+              <button type="button" data-value="medium">165–175 см</button>
+              <button type="button" data-value="tall">выше 175 см</button>
+            </div>
+          </div>
+
+          <div class="size-calc__group">
+            <div class="size-calc__label">Сложность фасона</div>
+            <div class="size-calc__segmented" data-fc="complexity">
+              <button type="button" class="is-active" data-value="basic">Базовый</button>
+              <button type="button" data-value="complex">Сложный крой / подкладка</button>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn--primary size-calc__submit" data-fc="submit">
+            Рассчитать
+          </button>
+
+          <div class="size-calc__result" data-fc="result" hidden>
+            <div class="size-calc__result-label">Ориентировочный расход ткани</div>
+            <div class="size-calc__result-value" data-fc="result-fabric"></div>
+            <div class="size-calc__result-label" style="margin-top:12px;">Предварительная стоимость пошива</div>
+            <div class="size-calc__result-value" data-fc="result-price"></div>
+            <div class="size-calc__result-note">
+              Точную стоимость и метраж мастер подтвердит на примерке. Записаться можно прямо с этим расчётом.
+            </div>
+            <button type="button" class="btn btn--accent size-calc__submit" data-fc="book" style="margin-top:14px;">
+              Записаться с этим расчётом
+            </button>
+          </div>
+
+          <div class="size-calc__error" data-fc="error" hidden></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CTA + FOOTER
+       ============================================================ -->
+  <section class="cta section" id="cta">
+    <div class="container">
+      <h2 class="cta__title display">нужен идеальный крой?</h2>
+      <p class="cta__subtitle">
+        Астрахань, ул. Набережная Приволжского затона, 17 к1 (цокольный этаж, Советский район).
+        Работаем по записи: Пн–Пт с 09:00 до 18:00. Доступен выезд мастера на дом.
+      </p>
+      <div class="cta__actions">
+        <button class="btn btn--primary" data-action="open-cart">
+          Записаться онлайн (<span id="cartCountCta">0</span>)
+        </button>
+        <a class="btn btn--ghost" href="tel:+79608636900">Позвонить +7 960 863-69-00</a>
+        <a class="btn btn--ghost" href="https://wa.me/79608636900" target="_blank" rel="noopener">WhatsApp / Telegram ↗</a>
+      </div>
+    </div>
+    <footer class="footer">
+      <p class="footer__text">Модистка Centr — Interactive Design Concept • Астрахань</p>
+    </footer>
+  </section>
+
+  <!-- ============================================================
+       SERVICE MODAL
+       ============================================================ -->
+  <div class="modal-overlay" id="serviceModal">
+    <div class="modal">
+      <button class="modal__close" data-action="close-modal" aria-label="Закрыть">✕</button>
+
+      <div class="gallery" id="gallery">
+        <div class="gallery__slider" id="gallerySlider"></div>
+        <button class="gallery__nav gallery__nav--prev" id="galleryPrev" type="button" aria-label="Предыдущее фото">‹</button>
+        <button class="gallery__nav gallery__nav--next" id="galleryNext" type="button" aria-label="Следующее фото">›</button>
+        <div class="gallery__counter" id="galleryCounter">1 / 1</div>
+      </div>
+      <div class="gallery__dots" id="galleryDots"></div>
+      <div class="gallery__thumbs" id="galleryThumbs"></div>
+
+      <div class="pm__tag" id="pmTag">услуга ателье</div>
+      <h3 class="pm__title" id="pmTitle"></h3>
+      <div class="pm__price" id="pmPrice"></div>
+      <p class="pm__desc" id="pmDesc"></p>
+
+      <div class="pm__sizes-label">
+        <span>Что входит в услугу</span>
+      </div>
+      <div class="pm__sizes" id="pmFeatures"></div>
+
+      <button class="btn btn--primary pm__add" id="pmAdd">Записаться на услугу</button>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       BOOKING CART MODAL
+       ============================================================ -->
+  <div class="modal-overlay" id="cartModal">
+    <div class="modal">
+      <button class="modal__close" data-action="close-modal" aria-label="Закрыть">✕</button>
+
+      <div id="cartContent">
+        <h3 class="pm__title" style="margin-bottom: 18px;">лист записи</h3>
+        <div class="cart__items" id="cartItems"></div>
+
+        <div class="cart__summary" id="cartSummary" hidden>
+          <div class="cart__line"><span>Услуги</span><span id="cartSubtotal">0 ₽</span></div>
+          <div class="cart__line cart__line--total"><span>Предварительно</span><span id="cartTotal">0 ₽</span></div>
+        </div>
+
+        <div class="cart__empty" id="cartEmpty">Пока пусто. Выберите услуги из каталога или калькулятора.</div>
+
+        <div id="cartFormWrap" hidden>
+          <div class="cart__label">Как с вами связаться</div>
+          <div class="size-calc__segmented" data-contact="channel" style="margin-bottom:12px;">
+            <button type="button" class="is-active" data-value="whatsapp">WhatsApp</button>
+            <button type="button" data-value="telegram">Telegram</button>
+            <button type="button" data-value="call">Звонок</button>
+          </div>
+
+          <div class="cart__form">
+            <input type="text" class="input" id="nameInput" placeholder="Как к вам обращаться" autocomplete="name" />
+            <input type="tel" class="input" id="phoneInput" placeholder="Телефон" autocomplete="tel" />
+          </div>
+
+          <button class="btn btn--primary cart__checkout" id="checkoutBtn">Отправить заявку</button>
+        </div>
+      </div>
+
+      <div class="cart__success" id="cartSuccess" hidden>
+        <div class="cart__success-icon">
+          <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" /></svg>
+        </div>
+        <h3>Заявка отправлена</h3>
+        <p>Демо-режим: в реальном проекте заявка уходит мастеру в WhatsApp / Telegram, а вы получаете подтверждение времени примерки.</p>
+        <button class="btn btn--primary" data-action="close-modal" style="width: 100%; padding: 13px;">Вернуться</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* ============================================================
+       CONFIG
+       ============================================================ */
+    const CATEGORIES = {
+      all: 'Все услуги',
+      tailoring: 'Пошив одежды',
+      outerwear: 'Верхняя одежда',
+      wedding: 'Свадебное',
+      repair: 'Ремонт и подгонка'
+    };
+
+    const CONTACT_CHANNELS = {
+      whatsapp: 'WhatsApp',
+      telegram: 'Telegram',
+      call: 'Звонок'
+    };
+
+    const STUDIO = {
+      phone: '+7 960 863-69-00',
+      phoneRaw: '+79608636900',
+      whatsapp: 'https://wa.me/79608636900',
+      telegram: 'https://t.me/modistkacentr',
+      address: 'Астрахань, ул. Набережная Приволжского затона, 17 к1',
+      hours: 'Пн–Пт 09:00–18:00'
+    };
+
+    /* ============================================================
+       SERVICES DATA
+       ============================================================ */
+    const SERVICES = [
+      {
+        id: 1, category: 'tailoring',
+        name: 'Пошив платья любой сложности',
+        price: 4500,
+        priceLabel: 'от 4 500 ₽',
+        lead: 'от 5 дней',
+        tag: 'пошив одежды',
+        images: [
+          'https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=900&q=80&auto=format&fit=crop',
+          'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=900&q=80&auto=format&fit=crop',
+          'https://images.unsplash.com/photo-1539008835657-9e8e9680c956?w=900&q=80&auto=format&fit=crop'
+        ],
+        description: 'Индивидуальный пошив платья по вашим меркам: вечернее, коктейльное, повседневное или деловое. Подбираем ткань, фурнитуру и посадку под фигуру.',
+        features: ['снятие мерок', 'промежуточные примерки', 'подбор ткани', 'ручная отделка']
+      },
+      {
+        id: 2, category: 'tailoring',
+        name: 'Пошив блузки любой сложности',
+        price: 4500,
+        priceLabel: 'от 4 500 ₽',
+        lead: 'от 4 дней',
+        tag: 'пошив одежды',
+        images: [
+          'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=900&q=80&auto=format&fit=crop',
+          'https://images.unsplash.com/photo-1589310243389-96a5483213a8?w=900&q=80&auto=format&fit=crop'
+        ],
+        description: 'Блузка по индивидуальным меркам — от строгой классики до сложных драпировок. Работаем с шёлком, вискозой, хлопком и смесовыми тканями.',
+        features: ['снятие мерок', 'примерки', 'подбор ткани', 'фурнитура']
+      },
+      {
+        id: 3, category: 'tailoring',
+        name: 'Пошив юбки любой сложности',
+        price: 3000,
+        priceLabel: 'от 3 000 ₽',
+        lead: 'от 3 дней',
+        tag: 'пошив одежды',
+        images: [
+          'https://images.unsplash.com/photo-1583496661160-fb5886a13d77?w=900&q=80&auto=format&fit=crop',
+          'https://images.unsplash.com/photo-1582142306909-195724d33ffc?w=900&q=80&auto=format&fit=crop'
+        ],
+        description: 'Юбка по фигуре: карандаш, прямая, солнце, полусолнце, с разрезом или сложной драпировкой. Подбираем посадку так, чтобы силуэт подчёркивал достоинства.',
+        features: ['снятие мерок', 'примерки', 'подгонка по фигуре', 'обработка швов']
+      },
+      {
+        id: 4, category: 'tailoring',
+        name: 'Пошив брюк по индивидуальным меркам',
+        price: 4500,
+        priceLabel: 'от 4 500 ₽',
+        lead: 'от 5 дней',
+        tag: 'пошив одежды',
+        images: [
+          'https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=900&q=80&auto=format&fit=crop',
+          'https://images.unsplash.com/photo-1584865288642-42078afe6942?w=900&q=80&auto=format&fit=crop'
+        ],
+        description: 'Брюки по вашим меркам: классические, зауженные, широкие, с посадкой на талии или бёдрах. Корректируем длину, объём и посадку индивидуально под фигуру.',
+        features: ['снятие мерок', 'примерки', 'подгонка посадки', 'обработка швов']
+      },
+      {
+        id: 5, category: 'outerwear',
+        name: 'Полупальто демисезонное',
+        price: 14000,
+        priceLabel: 'от 14 000 ₽',
+        lead: 'от 10 дней',
+        tag: 'верхняя одежда',
+        images: [
+          'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=900&q=80&auto=format&fit=crop',
+          'https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=900&q=80&auto=format&fit=crop'
+        ],
+        description: 'Демисезонное полупальто по вашим меркам. Подбор ткани (шерсть, кашемир, смесовые), подкладка, фурнитура и посадка по фигуре.',
+        features: ['снятие мерок', 'примерки', 'подбор ткани', 'подкладка']
+      },
+      {
+        id: 6, category: 'wedding',
+        name: 'Свадебное платье на заказ',
+        price: 20000,
+        priceLabel: 'от 20 000 ₽',
+        lead: 'от 14 дней',
+        tag: 'свадебное',
+        images: [
+          'https://images.unsplash.com/photo-1594552072238-b8a33785b261?w=900&q=80&auto=format&fit=crop',
+          'https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=900&q=80&auto=format&fit=crop'
+        ],
+        description: 'Создание свадебного платья с нуля: обсуждение эскиза, корсетная основа, ручная отделка, кружево, вышивка. Идеальная посадка и внимание к каждой детали.',
+        features: ['эскиз и подбор ткани', 'корсетная основа', 'примерки', 'ручная отделка']
+      },
+      {
+        id: 7, category: 'repair',
+        name: 'Подгонка костюма или платья по фигуре',
+        price: 1500,
+        priceLabel: 'от 1 500 ₽',
+        lead: '1–3 дня',
+        tag: 'ремонт и подгонка',
+        images: [
+          'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=900&q=80&auto=format&fit=crop',
+          'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=900&q=80&auto=format&fit=crop'
+        ],
+        description: 'Подгонка готового изделия по фигуре: ушивание/расширение по швам, изменение длины, коррекция посадки в плечах, груди, талии и бёдрах.',
+        features: ['примерка', 'коррекция посадки', 'обработка швов']
+      },
+      {
+        id: 8, category: 'repair',
+        name: 'Укорачивание брюк / джинсов с сохранением края',
+        price: 800,
+        priceLabel: 'от 800 ₽',
+        lead: '1 день',
+        tag: 'ремонт и подгонка',
+        images: [
+          'https://images.unsplash.com/photo-1542272604-787c3835535d?w=900&q=80&auto=format&fit=crop',
+          'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=900&q=80&auto=format&fit=crop'
+        ],
+        description: 'Укорачивание брюк или джинсов с сохранением заводского края и строчки. Аккуратно, с подбором ниток в тон ткани.',
+        features: ['сохранение края', 'подбор ниток', '1 день']
+      },
+      {
+        id: 9, category: 'repair',
+        name: 'Замена молнии в куртке или пальто',
+        price: 1200,
+        priceLabel: 'от 1 200 ₽',
+        lead: '1–2 дня',
+        tag: 'ремонт и подгонка',
+        images: [
+          'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=900&q=80&auto=format&fit=crop',
+          'https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=900&q=80&auto=format&fit=crop'
+        ],
+        description: 'Замена молнии в куртке, пальто, джинсах или юбке. Подбираем молнию по цвету и длине, аккуратно вшиваем с сохранением посадки.',
+        features: ['подбор молнии', 'вшивание', 'проверка бегунка']
+      },
+      {
+        id: 10, category: 'repair',
+        name: 'Реставрация изделий из меха и кожи',
+        price: 2500,
+        priceLabel: 'от 2 500 ₽',
+        lead: 'от 3 дней',
+        tag: 'ремонт и подгонка',
+        images: [
+          'https://images.unsplash.com/photo-1520975954732-35dd22299614?w=900&q=80&auto=format&fit=crop',
+          'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=900&q=80&auto=format&fit=crop'
+        ],
+        description: 'Бережная реставрация изделий из меха и кожи: восстановление швов, замена подкладки, чистка, коррекция посадки, работа с натуральной кожей.',
+        features: ['диагностика', 'восстановление швов', 'замена подкладки']
+      },
+      {
+        id: 11, category: 'tailoring',
+        name: 'Выезд мастера на дом для снятия мерок',
+        price: 0,
+        priceLabel: 'по договорённости',
+        lead: 'по записи',
+        tag: 'выезд по Астрахани',
+        images: [
+          'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=900&q=80&auto=format&fit=crop',
+          'https://images.unsplash.com/photo-1594736797933-d0401ba2fe65?w=900&q=80&auto=format&fit=crop'
+        ],
+        description: 'Выезд мастера на дом по Астрахани для снятия мерок и обсуждения заказа. Удобно, если нет времени приехать в ателье или нужна консультация на месте.',
+        features: ['выезд по Астрахани', 'снятие мерок', 'консультация на месте']
+      }
+    ];
+
+    /* ============================================================
+       FABRIC CALCULATOR DATA
+       ============================================================ */
+    const CALC_ITEMS = {
+      dress:    { label: 'Платье',    basePrice: 4500,  baseFabric: 2.0 },
+      trousers: { label: 'Брюки',     basePrice: 4500,  baseFabric: 1.5 },
+      skirt:    { label: 'Юбка',      basePrice: 3000,  baseFabric: 1.2 },
+      coat:     { label: 'Полупальто', basePrice: 14000, baseFabric: 3.0 }
+    };
+
+    const CALC_HEIGHT = {
+      short:  { label: 'до 165 см',   fabricFactor: 0.95, priceFactor: 1.0  },
+      medium: { label: '165–175 см',  fabricFactor: 1.0,  priceFactor: 1.0  },
+      tall:   { label: 'выше 175 см', fabricFactor: 1.1,  priceFactor: 1.05 }
+    };
+
+    const CALC_COMPLEXITY = {
+      basic:   { label: 'Базовый',                 fabricFactor: 1.0, priceFactor: 1.0 },
+      complex: { label: 'Сложный крой / подкладка', fabricFactor: 1.2, priceFactor: 1.5 }
+    };
+
+    /* ============================================================
+       UTILS
+       ============================================================ */
+    const $ = (selector, scope = document) => scope.querySelector(selector);
+    const $$ = (selector, scope = document) => Array.from(scope.querySelectorAll(selector));
+
+    const formatPrice = (value) => {
+      if (!value) return 'по договорённости';
+      return value.toLocaleString('ru-RU') + ' ₽';
+    };
+
+    const storage = {
+      get(key, fallback = null) {
+        try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; }
+        catch { return fallback; }
+      },
+      set(key, value) {
+        try { localStorage.setItem(key, JSON.stringify(value)); } catch {}
+      }
+    };
+
+    /* ============================================================
+       TOAST
+       ============================================================ */
+    const toast = (() => {
+      const el = $('#toast');
+      let timer;
+      return (message) => {
+        el.textContent = message;
+        el.classList.add('is-visible');
+        clearTimeout(timer);
+        timer = setTimeout(() => el.classList.remove('is-visible'), 2400);
+      };
+    })();
+
+    /* ============================================================
+       PARTICLE FIELD
+       ============================================================ */
+    const particleField = (() => {
+      const canvas = $('#bg-canvas');
+      const ctx = canvas.getContext('2d');
+      let width = 0, height = 0, dpr = 1, particles = [];
+      let isMobile = window.innerWidth < 720;
+      let count = isMobile ? 400 : 1000;
+      let time = 0;
+      const pointer = { x: -9999, y: -9999, active: false };
+
+      const build = () => {
+        particles = [];
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const radius = 60 + Math.random() * 900;
+          const baseX = width / 2 + Math.cos(angle) * radius;
+          const baseY = height / 2 + Math.sin(angle) * radius;
+          particles.push({
+            baseX, baseY, x: baseX, y: baseY, vx: 0, vy: 0,
+            z: 0.3 + Math.random() * 0.7,
+            size: 1.2 + Math.random() * 2.2,
+            depth: 0.2 + Math.random() * 0.8,
+            twinkle: Math.random() * Math.PI * 2,
+            twinkleSpeed: 0.5 + Math.random() * 1.5,
+            color: Math.random() > 0.72 ? '#2b59ff' : '#FFFFFF'
+          });
+        }
+      };
+
+      const resize = () => {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        canvas.style.width = width + 'px';
+        canvas.style.height = height + 'px';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        isMobile = width < 720;
+        const target = isMobile ? 400 : 1000;
+        if (target !== count) { count = target; build(); }
+      };
+
+      const drawFlower = (x, y, size, alpha, color) => {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        const petals = 5;
+        for (let i = 0; i < petals; i++) {
+          const a = (i / petals) * Math.PI * 2 - Math.PI / 2;
+          const px = Math.cos(a) * size;
+          const py = Math.sin(a) * size;
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          const ma = a + Math.PI / petals;
+          const mx = Math.cos(ma) * size * 0.55;
+          const my = Math.sin(ma) * size * 0.55;
+          ctx.quadraticCurveTo(mx, my, px, py);
+        }
+        ctx.closePath();
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(0, 0, size * 0.25, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255,255,255,0.9)';
+        ctx.fill();
+        ctx.restore();
+      };
+
+      const animate = () => {
+        time += 0.008;
+        ctx.clearRect(0, 0, width, height);
+        const g = ctx.createRadialGradient(width / 2, height * 0.45, 0, width / 2, height * 0.45, Math.max(width, height) * 0.9);
+        g.addColorStop(0, 'rgba(20,22,32,0.4)');
+        g.addColorStop(1, 'rgba(5,5,7,0.95)');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, width, height);
+
+        const cx = width / 2, cy = height / 2;
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          const wx = Math.sin(time * 1.3 + p.z * 8) * 12 * p.depth;
+          const wy = Math.cos(time * 1.1 + p.z * 6) * 10 * p.depth;
+          const dx = p.baseX + wx - cx;
+          const dy = p.baseY + wy - cy;
+          const persp = 0.5 + p.z * 0.8;
+          const tx = cx + dx * persp;
+          const ty = cy + dy * persp;
+
+          if (pointer.active) {
+            const mdx = tx - pointer.x;
+            const mdy = ty - pointer.y;
+            const md = Math.sqrt(mdx * mdx + mdy * mdy);
+            const rad = isMobile ? 110 : 160;
+            if (md < rad) {
+              const force = (1 - md / rad) * (isMobile ? 5 : 8);
+              const ang = Math.atan2(mdy, mdx);
+              p.vx += Math.cos(ang) * force;
+              p.vy += Math.sin(ang) * force - force * 0.4;
+            }
+          }
+
+          p.vx += (tx - p.x) * 0.012;
+          p.vy += (ty - p.y) * 0.012;
+          p.vx *= 0.92;
+          p.vy *= 0.92;
+          p.x += p.vx;
+          p.y += p.vy;
+
+          p.twinkle += 0.02 * p.twinkleSpeed;
+          const alpha = Math.max(0.08, Math.min(1, 0.35 + Math.sin(p.twinkle) * 0.25));
+          drawFlower(p.x, p.y, p.size * (0.5 + persp * 0.8), alpha, p.color);
+        }
+        requestAnimationFrame(animate);
+      };
+
+      const bind = () => {
+        window.addEventListener('mousemove', (e) => { pointer.x = e.clientX; pointer.y = e.clientY; pointer.active = true; }, { passive: true });
+        window.addEventListener('mouseleave', () => { pointer.active = false; });
+        window.addEventListener('touchstart', (e) => { if (!e.touches.length) return; pointer.x = e.touches[0].clientX; pointer.y = e.touches[0].clientY; pointer.active = true; }, { passive: true });
+        window.addEventListener('touchmove', (e) => { if (!e.touches.length) return; pointer.x = e.touches[0].clientX; pointer.y = e.touches[0].clientY; }, { passive: true });
+        window.addEventListener('touchend', () => { pointer.active = false; }, { passive: true });
+        window.addEventListener('resize', resize);
+      };
+
+      return {
+        init() { resize(); build(); bind(); animate(); }
+      };
+    })();
+
+    /* ============================================================
+       HEADER
+       ============================================================ */
+    const header = (() => {
+      const el = $('#header');
+      const burger = $('#burger');
+      const nav = $('#nav');
+      return {
+        init() {
+          const onScroll = () => el.classList.toggle('is-scrolled', window.scrollY > 40);
+          window.addEventListener('scroll', onScroll, { passive: true });
+          onScroll();
+          burger.addEventListener('click', () => el.classList.toggle('is-menu-open'));
+          $$('a', nav).forEach((link) => link.addEventListener('click', () => el.classList.remove('is-menu-open')));
+        }
+      };
+    })();
+
+    /* ============================================================
+       SCROLL BUTTON
+       ============================================================ */
+    const scrollButton = (() => {
+      const button = $('#scrollBtn');
+      return {
+        init() {
+          button.addEventListener('click', () => $('#directions').scrollIntoView({ behavior: 'smooth' }));
+        }
+      };
+    })();
+
+    /* ============================================================
+       MODAL MANAGER
+       ============================================================ */
+    const modalManager = (() => {
+      const open = (overlay) => {
+        $$('.modal-overlay.is-open').forEach((m) => { if (m !== overlay) m.classList.remove('is-open'); });
+        overlay.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+      };
+      const close = (overlay) => {
+        overlay.classList.remove('is-open');
+        setTimeout(() => { if (!$('.modal-overlay.is-open')) document.body.style.overflow = ''; }, 50);
+      };
+      return {
+        init() {
+          $$('[data-action="close-modal"]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const overlay = btn.closest('.modal-overlay');
+              if (overlay) close(overlay);
+            });
+          });
+          $$('.modal-overlay').forEach((overlay) => {
+            overlay.addEventListener('click', (e) => {
+              if (e.target !== overlay) return;
+              close(overlay);
+              if (overlay.id === 'cartModal') {
+                setTimeout(() => {
+                  const c = $('#cartContent'); const s = $('#cartSuccess');
+                  if (c) c.hidden = false; if (s) s.hidden = true;
+                }, 300);
+              }
+            });
+          });
+          document.addEventListener('keydown', (e) => {
+            if (e.key !== 'Escape') return;
+            $$('.modal-overlay.is-open').forEach((overlay) => {
+              close(overlay);
+              if (overlay.id === 'cartModal') {
+                setTimeout(() => {
+                  const c = $('#cartContent'); const s = $('#cartSuccess');
+                  if (c) c.hidden = false; if (s) s.hidden = true;
+                }, 300);
+              }
+            });
+          });
+        },
+        open, close
+      };
+    })();
+
+    /* ============================================================
+       SERVICE MODAL + GALLERY
+       ============================================================ */
+    const serviceModal = (() => {
+      const overlay = $('#serviceModal');
+      const gallery = {
+        root: $('#gallery'), slider: $('#gallerySlider'),
+        prev: $('#galleryPrev'), next: $('#galleryNext'),
+        counter: $('#galleryCounter'), dots: $('#galleryDots'), thumbs: $('#galleryThumbs')
+      };
+      const ui = {
+        tag: $('#pmTag'), title: $('#pmTitle'), price: $('#pmPrice'),
+        desc: $('#pmDesc'), features: $('#pmFeatures'), add: $('#pmAdd')
+      };
+
+      let current = null;
+      let slide = 0;
+      let count = 0;
+      let images = [];
+
+      const goTo = (i) => {
+        if (!count) return;
+        if (i < 0) i = count - 1;
+        if (i >= count) i = 0;
+        slide = i;
+        updateSlider();
+      };
+
+      const updateSlider = () => {
+        gallery.slider.style.transform = `translateX(-${slide * 100}%)`;
+        $$('.gallery__dot', gallery.dots).forEach((d, i) => d.classList.toggle('is-active', i === slide));
+        $$('.gallery__thumb', gallery.thumbs).forEach((t, i) => t.classList.toggle('is-active', i === slide));
+        const active = $('.gallery__thumb.is-active', gallery.thumbs);
+        if (active) {
+          const pr = gallery.thumbs.getBoundingClientRect();
+          const tr = active.getBoundingClientRect();
+          if (tr.left < pr.left || tr.right > pr.right) active.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        }
+        if (gallery.counter) gallery.counter.textContent = `${slide + 1} / ${count}`;
+      };
+
+      const renderGallery = (list) => {
+        images = Array.isArray(list) && list.length ? list : [''];
+        slide = 0;
+        count = images.length;
+
+        gallery.slider.innerHTML = images.map((src, i) => `
+          <div class="gallery__slide"><img src="${src}" alt="" loading="${i === 0 ? 'eager' : 'lazy'}" draggable="false" /></div>
+        `).join('');
+
+        gallery.dots.innerHTML = images.map((_, i) => `
+          <button class="gallery__dot${i === 0 ? ' is-active' : ''}" type="button" data-slide="${i}" aria-label="Фото ${i + 1}"></button>
+        `).join('');
+
+        gallery.thumbs.innerHTML = images.map((src, i) => `
+          <button class="gallery__thumb${i === 0 ? ' is-active' : ''}" type="button" data-slide="${i}" aria-label="Фото ${i + 1}">
+            <img src="${src}" alt="" loading="lazy" draggable="false" />
+          </button>
+        `).join('');
+
+        const multi = count > 1;
+        gallery.prev.hidden = !multi;
+        gallery.next.hidden = !multi;
+        gallery.counter.hidden = !multi;
+        gallery.dots.hidden = !multi;
+        gallery.thumbs.hidden = !multi;
+
+        $$('[data-slide]', gallery.dots).forEach((b) => b.addEventListener('click', () => goTo(Number(b.dataset.slide))));
+        $$('[data-slide]', gallery.thumbs).forEach((b) => b.addEventListener('click', () => goTo(Number(b.dataset.slide))));
+
+        updateSlider();
+      };
+
+      const bindGallery = () => {
+        gallery.prev.addEventListener('click', (e) => { e.stopPropagation(); goTo(slide - 1); });
+        gallery.next.addEventListener('click', (e) => { e.stopPropagation(); goTo(slide + 1); });
+
+        document.addEventListener('keydown', (e) => {
+          if (!overlay.classList.contains('is-open')) return;
+          if (e.key === 'ArrowLeft') goTo(slide - 1);
+          if (e.key === 'ArrowRight') goTo(slide + 1);
+        });
+
+        let sx = 0, sy = 0, dx = 0, swiping = false, start = 0;
+        const TH = 45;
+        gallery.root.addEventListener('touchstart', (e) => {
+          if (count <= 1 || e.touches.length !== 1) return;
+          sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+          dx = 0; swiping = false; start = -slide * 100;
+          gallery.slider.style.transition = 'none';
+        }, { passive: true });
+        gallery.root.addEventListener('touchmove', (e) => {
+          if (count <= 1 || e.touches.length !== 1) return;
+          const x = e.touches[0].clientX, y = e.touches[0].clientY;
+          const ddx = x - sx, ddy = y - sy;
+          if (!swiping && Math.abs(ddy) > Math.abs(ddx) && Math.abs(ddy) > 10) { gallery.slider.style.transition = ''; return; }
+          if (Math.abs(ddx) <= Math.abs(ddy)) return;
+          e.preventDefault(); swiping = true; dx = ddx;
+          const w = gallery.root.clientWidth || 1;
+          const dp = (ddx / w) * 100;
+          const pos = start + dp;
+          const cl = Math.max(-(count - 1) * 100 - 30, Math.min(30, pos));
+          gallery.slider.style.transform = `translateX(${cl}%)`;
+        }, { passive: false });
+        const finish = () => {
+          if (count <= 1) return;
+          gallery.slider.style.transition = 'transform .35s cubic-bezier(.22,1,.36,1)';
+          if (swiping && Math.abs(dx) > TH) goTo(dx < 0 ? slide + 1 : slide - 1);
+          else updateSlider();
+          dx = 0; swiping = false;
+        };
+        gallery.root.addEventListener('touchend', finish, { passive: true });
+        gallery.root.addEventListener('touchcancel', finish, { passive: true });
+      };
+
+      const open = (service) => {
+        current = service;
+        renderGallery(service.images);
+        ui.tag.textContent = service.tag;
+        ui.title.textContent = service.name;
+        ui.price.textContent = `${service.priceLabel} · ${service.lead}`;
+        ui.desc.textContent = service.description;
+
+        ui.features.innerHTML = service.features
+          .map((f) => `<span class="size-btn" style="cursor:default;pointer-events:none;">${f}</span>`)
+          .join('');
+
+        ui.add.disabled = false;
+        ui.add.textContent = 'Записаться на услугу';
+
+        modalManager.open(overlay);
+      };
+
+      const bindAdd = () => {
+        ui.add.addEventListener('click', () => {
+          if (!current) return;
+          const ok = bookingCart.add(current);
+          if (!ok) return;
+          ui.add.textContent = '✓ Добавлено';
+          setTimeout(() => {
+            modalManager.close(overlay);
+            ui.add.textContent = 'Записаться на услугу';
+          }, 550);
+        });
+      };
+
+      return {
+        init() { bindGallery(); bindAdd(); },
+        open
+      };
+    })();
+
+    /* ============================================================
+       CATALOG OF SERVICES
+       ============================================================ */
+    const catalog = (() => {
+      const state = { category: 'all' };
+      const grid = $('#catalogGrid');
+      const controls = $('#catControls');
+
+      const renderCard = (service) => {
+        const card = document.createElement('article');
+        card.className = 'product-card';
+        card.dataset.serviceId = String(service.id);
+
+        const cover = service.images[0] || '';
+        card.innerHTML = `
+          <div class="product-card__photo">
+            <span class="badge badge--accent">${service.lead}</span>
+            <img src="${cover}" alt="${service.name}" loading="lazy" />
+          </div>
+          <div class="product-card__body">
+            <h3 class="product-card__name">${service.name}</h3>
+            <div class="product-card__meta">${CATEGORIES[service.category]}</div>
+            <div class="product-card__price">${service.priceLabel}</div>
+            <div class="product-card__sizes">${service.features.slice(0, 3).join(' · ')}</div>
+            <button class="product-card__cta" type="button" data-service-id="${service.id}">Подробнее</button>
+          </div>
+        `;
+
+        card.querySelector('[data-service-id]').addEventListener('click', () => {
+          const service = SERVICES.find((s) => s.id === service.id || s.id === Number(card.dataset.serviceId));
+          if (service) serviceModal.open(service);
+        });
+
+        return card;
+      };
+
+      const render = () => {
+        const items = SERVICES.filter((s) => state.category === 'all' || s.category === state.category);
+        grid.innerHTML = '';
+        if (!items.length) {
+          grid.innerHTML = '<div class="catalog__empty">В этой категории пока нет услуг. Попробуйте другой фильтр.</div>';
+          return;
+        }
+        items.forEach((s) => grid.appendChild(renderCard(s)));
+      };
+
+      const bind = () => {
+        $$('[data-category]', controls).forEach((btn) => {
+          btn.addEventListener('click', () => {
+            $$('[data-category]', controls).forEach((b) => b.classList.remove('is-active'));
+            btn.classList.add('is-active');
+            state.category = btn.dataset.category;
+            render();
+          });
+        });
+      };
+
+      return { init() { bind(); render(); } };
+    })();
+
+    /* ============================================================
+       BOOKING CART
+       ============================================================ */
+    const bookingCart = (() => {
+      const state = { items: storage.get('modistka_booking', []) || [], channel: 'whatsapp' };
+
+      const ui = {
+        overlay: $('#cartModal'),
+        content: $('#cartContent'),
+        success: $('#cartSuccess'),
+        items: $('#cartItems'),
+        empty: $('#cartEmpty'),
+        summary: $('#cartSummary'),
+        form: $('#cartFormWrap'),
+        subtotal: $('#cartSubtotal'),
+        total: $('#cartTotal'),
+        counter: $('#cartCountCta'),
+        name: $('#nameInput'),
+        phone: $('#phoneInput'),
+        checkout: $('#checkoutBtn')
+      };
+
+      const persist = () => storage.set('modistka_booking', state.items);
+      const total = () => state.items.reduce((sum, i) => sum + (i.price || 0), 0);
+      const count = () => state.items.length;
+
+      const renderItem = (item, index) => {
+        const el = document.createElement('div');
+        el.className = 'cart__item';
+        el.innerHTML = `
+          <div class="cart__item-info">
+            <div class="cart__item-name">${item.name}</div>
+            <div class="cart__item-meta">${item.priceLabel} · ${item.lead}</div>
+          </div>
+          <div class="cart__item-price">${item.price ? formatPrice(item.price) : '—'}</div>
+          <button class="cart__item-remove" type="button" data-remove="${index}" aria-label="Удалить">✕</button>
+        `;
+        return el;
+      };
+
+      const render = () => {
+        ui.items.innerHTML = '';
+
+        if (!state.items.length) {
+          ui.empty.hidden = false;
+          ui.summary.hidden = true;
+          ui.form.hidden = true;
+          ui.content.hidden = false;
+          ui.success.hidden = true;
+          ui.counter.textContent = '0';
+          return;
+        }
+
+        ui.empty.hidden = true;
+        ui.summary.hidden = false;
+        ui.form.hidden = false;
+        ui.content.hidden = false;
+        ui.success.hidden = true;
+
+        state.items.forEach((item, i) => ui.items.appendChild(renderItem(item, i)));
+        ui.subtotal.textContent = formatPrice(total()) || '—';
+        ui.total.textContent = total() ? `${formatPrice(total())} (ориентировочно)` : 'по договорённости';
+        ui.counter.textContent = String(count());
+      };
+
+      const bindItems = () => {
+        ui.items.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-remove]');
+          if (!btn) return;
+          state.items.splice(Number(btn.dataset.remove), 1);
+          persist();
+          render();
+        });
+      };
+
+      const bindChannel = () => {
+        $$('[data-contact="channel"] button').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            $$('[data-contact="channel"] button').forEach((b) => b.classList.remove('is-active'));
+            btn.classList.add('is-active');
+            state.channel = btn.dataset.value;
+          });
+        });
+      };
+
+      const bindCheckout = () => {
+        ui.checkout.addEventListener('click', () => {
+          if (!state.items.length) return;
+          const name = ui.name.value.trim();
+          const phone = ui.phone.value.trim();
+          if (!name || !phone) { toast('Укажите имя и телефон'); return; }
+
+          ui.checkout.disabled = true;
+          ui.checkout.textContent = 'Отправляем...';
+
+          setTimeout(() => {
+            state.items = [];
+            persist();
+            ui.counter.textContent = '0';
+            ui.content.hidden = true;
+            ui.success.hidden = false;
+            ui.checkout.disabled = false;
+            ui.checkout.textContent = 'Отправить заявку';
+            ui.name.value = '';
+            ui.phone.value = '';
+          }, 1200);
+        });
+      };
+
+      const add = (service) => {
+        if (state.items.some((i) => i.serviceId === service.id)) {
+          toast('Услуга уже в листе записи');
+          return false;
+        }
+        state.items.push({
+          serviceId: service.id,
+          name: service.name,
+          price: service.price,
+          priceLabel: service.priceLabel,
+          lead: service.lead
+        });
+        persist();
+        render();
+        toast('Добавлено в лист записи');
+        return true;
+      };
+
+      const addCustom = (payload) => {
+        state.items.push(payload);
+        persist();
+        render();
+        toast('Добавлено в лист записи');
+      };
+
+      return {
+        init() { bindItems(); bindChannel(); bindCheckout(); render(); },
+        add, addCustom,
+        open() { render(); modalManager.open(ui.overlay); }
+      };
+    })();
+
+    /* ============================================================
+       FABRIC CALCULATOR
+       ============================================================ */
+    const fabricCalculator = (() => {
+      const root = $('#fabricCalculator');
+      const state = { item: 'dress', height: 'medium', complexity: 'basic' };
+
+      const ui = {
+        item: $$('[data-fc="item"] button', root),
+        height: $$('[data-fc="height"] button', root),
+        complexity: $$('[data-fc="complexity"] button', root),
+        submit: $('[data-fc="submit"]', root),
+        result: $('[data-fc="result"]', root),
+        resultFabric: $('[data-fc="result-fabric"]', root),
+        resultPrice: $('[data-fc="result-price"]', root),
+        book: $('[data-fc="book"]', root),
+        error: $('[data-fc="error"]', root)
+      };
+
+      let lastResult = null;
+
+      const bindSegmented = (buttons, key) => {
+        buttons.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            buttons.forEach((b) => b.classList.remove('is-active'));
+            btn.classList.add('is-active');
+            state[key] = btn.dataset.value;
+          });
+        });
+      };
+
+      const calculate = () => {
+        const item = CALC_ITEMS[state.item];
+        const height = CALC_HEIGHT[state.height];
+        const complexity = CALC_COMPLEXITY[state.complexity];
+        if (!item || !height || !complexity) return;
+
+        const fabric = +(item.baseFabric * height.fabricFactor * complexity.fabricFactor).toFixed(1);
+        const price = Math.round(item.basePrice * height.priceFactor * complexity.priceFactor / 100) * 100;
+
+        lastResult = {
+          itemLabel: item.label,
+          heightLabel: height.label,
+          complexityLabel: complexity.label,
+          fabric, price
+        };
+
+        ui.error.hidden = true;
+        ui.resultFabric.textContent = `${fabric.toFixed(1)} м при ширине 150 см`;
+        ui.resultPrice.textContent = formatPrice(price);
+        ui.result.hidden = false;
+      };
+
+      const bindSubmit = () => {
+        ui.submit.addEventListener('click', calculate);
+        ui.book.addEventListener('click', () => {
+          if (!lastResult) return;
+          bookingCart.addCustom({
+            serviceId: `calc-${Date.now()}`,
+            name: `Пошив: ${lastResult.itemLabel} (${lastResult.heightLabel}, ${lastResult.complexityLabel})`,
+            price: lastResult.price,
+            priceLabel: formatPrice(lastResult.price),
+            lead: `ткань ~${lastResult.fabric.toFixed(1)} м`
+          });
+          bookingCart.open();
+        });
+      };
+
+      return {
+        init() {
+          bindSegmented(ui.item, 'item');
+          bindSegmented(ui.height, 'height');
+          bindSegmented(ui.complexity, 'complexity');
+          bindSubmit();
+        }
+      };
+    })();
+
+    /* ============================================================
+       GLOBAL ACTIONS
+       ============================================================ */
+    const globalActions = (() => {
+      return {
+        init() {
+          $$('[data-action="open-cart"]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              $$('.modal-overlay.is-open').forEach((m) => m.classList.remove('is-open'));
+              bookingCart.open();
+            });
+          });
+        }
+      };
+    })();
+
+    /* ============================================================
+       BOOTSTRAP
+       ============================================================ */
+    document.addEventListener('DOMContentLoaded', () => {
+      particleField.init();
+      header.init();
+      scrollButton.init();
+      modalManager.init();
+      catalog.init();
+      serviceModal.init();
+      bookingCart.init();
+      fabricCalculator.init();
+      globalActions.init();
+    });
+  </script>
+</body>
+</html>
